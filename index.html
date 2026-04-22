@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oktaviani Primordia — Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #faf8f5;
+      --surface: #f2ede6;
+      --surface2: #ede6db;
+      --stroke: #ddd5c8;
+      --text: #2e2820;
+      --muted: #9e9080;
+      --rose: #b5634a;
+      --rose-lt: #f5e8e3;
+      --sage: #4e7b65;
+      --sage-lt: #ddeae4;
+      --gold: #b08840;
+      --gold-lt: #f5ead8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(180, 160, 130, 0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ════ HEADER ════ */
+    header {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 0;
+      text-align: center;
+    }
+
+    .avatar-ring {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-lt), var(--gold-lt));
+      border: 1.5px solid var(--stroke);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      opacity: 0;
+      animation: fadeIn 0.7s ease forwards 0.1s;
+    }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin: 0.25em 0 0.1em;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.35s;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--rose);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 44ch;
+      margin: 0.5rem auto 0;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.5s;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.65s;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--stroke);
+      border-radius: 100px;
+      background: white;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--rose);
+      background: var(--rose-lt);
+      color: var(--rose);
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      width: 3rem;
+      height: 1px;
+      background: var(--stroke);
+      margin: 3.5rem auto 0;
+    }
+
+    /* ════ MAIN ════ */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .section {
+      margin-top: 4.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-rose {
+      background: var(--rose-lt);
+      color: var(--rose);
+    }
+
+    .icon-sage {
+      background: var(--sage-lt);
+      color: var(--sage);
+    }
+
+    .icon-gold {
+      background: var(--gold-lt);
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--stroke);
+    }
+
+    /* ── JOB ── */
+    .job {
+      position: relative;
+      padding: 1.6rem 1.6rem 1.6rem 2rem;
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .job:hover {
+      box-shadow: 0 8px 30px rgba(46, 40, 32, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .job::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--rose);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+
+    .job-company {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.2rem;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--sage);
+    }
+
+    .job-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--stroke);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .job-bullets {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .job-bullets li {
+      display: flex;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      color: #5e5248;
+      line-height: 1.65;
+      margin-bottom: 0.3rem;
+    }
+
+    .job-bullets li::before {
+      content: '◆';
+      font-size: 0.42rem;
+      color: var(--rose);
+      margin-top: 0.52rem;
+      flex-shrink: 0;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .skill-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(46, 40, 32, 0.07);
+    }
+
+    .skill-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .skill-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-top: 0.55rem;
+    }
+
+    .tag {
+      font-size: 0.66rem;
+      font-weight: 400;
+      padding: 0.18rem 0.5rem;
+      border-radius: 100px;
+      border: 1px solid var(--stroke);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    /* ── LANGUAGES ── */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .lang-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 1.25rem 1rem 1rem;
+      text-align: center;
+    }
+
+    .lang-flag {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+      line-height: 1;
+    }
+
+    .lang-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .lang-level {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0.2rem 0 0.75rem;
+    }
+
+    .lang-dots {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--stroke);
+    }
+
+    .lang-dot.on {
+      background: var(--rose);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(46, 40, 32, 0.08);
+    }
+
+    .project-card.featured {
+      border-color: rgba(181, 99, 74, 0.35);
+      background: linear-gradient(140deg, #fff 60%, var(--rose-lt));
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: var(--rose-lt);
+      padding: 0.18rem 0.55rem;
+      border-radius: 100px;
+      border: 1px solid rgba(181, 99, 74, 0.22);
+    }
+
+    .project-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.81rem;
+      color: #7a6e65;
+      line-height: 1.6;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.8rem;
+    }
+
+    /* ── EXTRAS ── */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .extra-card {
+      background: white;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .extra-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 40, 32, 0.07);
+    }
+
+    .extra-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .extra-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .extra-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.97rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.25rem;
+    }
+
+    .extra-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .extra-year {
+      font-size: 0.67rem;
+      color: var(--rose);
+      margin-top: 0.28rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-top: 1px solid var(--stroke);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3em;
+    }
+
+    footer h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--rose);
+      text-decoration: none;
+      border: 1px solid var(--rose);
+      border-radius: 100px;
+      padding: 0.6rem 1.4rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .footer-cta:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    .copy {
+      margin-top: 2.5rem;
+      font-size: 0.68rem;
+      color: var(--stroke);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:680px) {
+
+      .skills-grid,
+      .lang-grid,
+      .extras-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .job-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+
+    <h1>Okta<em>viani</em><br>Primordia</h1>
+
+
+    <div class="contact-bar">
+      <a href="tel:082279036889" class="pill">
+        <!-- phone -->
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.86 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        0822-7903-6889
+      </a>
+      <a href="mailto:oktaprimor@gmail.com" class="pill">
+        <!-- mail -->
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+        oktaprimor@gmail.com
+      </a>
+      <a href="https://github.com/oktaaaa" target="_blank" class="pill">
+        <!-- github -->
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+        </svg>
+        github.com/oktaaaa
+      </a>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+    <!-- EDUCATION -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-sage">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+        </div>
+        <h2 class="section-title">Education</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="job edu">
+
+        <div class="job-header">
+          <div>
+            <div class="job-title">English Education</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" /></svg>
+              Universitas Sriwijaya
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2014 – 2018
+          </div>
+        </div>
+      </div>
+      <div class="job edu">
+
+        <div class="job-header">
+          <div>
+            <div class="job-title">Diploma in Informatics Management</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" /></svg>
+              Universitas Multi Data Palembang (MDP)
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2021 – 2024
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- EXPERIENCE -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-rose">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="7" rx="2" />
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+        </div>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- job 1 -->
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">TOEFL Teacher</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+              MAN 2 Palembang &nbsp;·&nbsp; Part-Time
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2021 – Present
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Taught TOEFL ITP preparation classes covering Listening, Structure, and Reading sections.</li>
+          <li>Developed instructional materials and practice tests to support student learning.</li>
+          <li>Provided feedback and strategies to improve students’ TOEFL performance.</li>
+        </ul>
+      </div>
+
+      <!-- job 2 -->
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Multimedia Teacher</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+              DigiKidz &nbsp;·&nbsp; Part-Time
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2021 – Present
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Delivered structured multimedia lessons to K–12 students in JavaScript, Python, Scratch, and Roblox game
+            development.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Subtitle Translator</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 10-4 4 6 6-4-16-6 4z" /></svg>
+              TUJJU &nbsp;·&nbsp; Freelance
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2022 – 2025
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Translated 100+ hours of movie and TV series content between Indonesian and English.</li>
+          <li>Edited and proofread subtitles for accuracy, timing, and natural readability.</li>
+          <li>Managed multiple concurrent projects while meeting strict client deadlines.</li>
+        </ul>
+      </div>
+      <!-- job 3 -->
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Coding Teacher</div>
+            <div class="job-company">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+              Al-Azhar Sriwijaya &nbsp;·&nbsp; Part-Time
+            </div>
+          </div>
+          <div class="job-date">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" /></svg>
+            2022 – 2023
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Introduced students to programming fundamentals through hands-on, project-based learning.</li>
+          <li>Developed lesson plans aligned with school technology curriculum objectives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-sage">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" /></svg>
+        </div>
+        <h2 class="section-title">Languages</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-flag">🇮🇩</div>
+          <div class="lang-name">Indonesian</div>
+          <div class="lang-level">Native</div>
+          <div class="lang-dots">
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+          </div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-flag">🇬🇧</div>
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent</div>
+          <div class="lang-dots">
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot"></div>
+          </div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-flag">🇪🇸</div>
+          <div class="lang-name">Spanish</div>
+          <div class="lang-level">A2 · Proficient</div>
+          <div class="lang-dots">
+            <div class="lang-dot on"></div>
+            <div class="lang-dot on"></div>
+            <div class="lang-dot"></div>
+            <div class="lang-dot"></div>
+            <div class="lang-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          </svg>
+        </div>
+        <h2 class="section-title">Portfolio</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon icon-rose">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          </div>
+          <div class="project-name">Who Don't Follow</div>
+          <div class="project-desc">Tracks Instagram un-followers by comparing follower and following lists
+            automatically.</div>
+          <div class="project-tech"><span class="tag">Python</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon icon-sage">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" /></svg>
+          </div>
+          <div class="project-name">Score Analysis</div>
+          <div class="project-desc">Filters student test scores and generates automated grade descriptions and
+            performance summaries.</div>
+          <div class="project-tech"><span class="tag">Python</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon icon-gold">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="7" rx="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
+          </div>
+          <div class="project-name">Funeral Car Loan System</div>
+          <div class="project-desc">Web app managing funeral vehicle borrowing requests, scheduling, and return records
+            for an organisation.</div>
+          <div class="project-tech"><span class="tag">Laravel</span><span class="tag">Web App</span></div>
+        </div>
+
+        <div class="project-card featured">
+          <div class="featured-badge">★ Final Year Project</div>
+          <div class="project-icon icon-rose">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+          </div>
+          <div class="project-name">SILEMA — LMS</div>
+          <div class="project-desc">Learning Management System with quizzes, scheduling, question bank, and dual portals
+            for teachers and students.</div>
+          <div class="project-tech"><span class="tag">Laravel</span><span class="tag">LMS</span><span
+              class="tag">Full-Stack</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon icon-sage">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+          </div>
+          <div class="project-name">Split Bill Calculator</div>
+          <div class="project-desc">Automates splitting shared expenses among multiple people and generates a clear
+            summary.</div>
+          <div class="project-tech"><span class="tag">Google Apps Script</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon icon-gold">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+          </div>
+          <div class="project-name">TOEFL Score Converter</div>
+          <div class="project-desc">Converts raw TOEFL scores to scaled scores automatically.</div>
+          <div class="project-tech"><span class="tag">Google Apps Script</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPETITIONS -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" /></svg>
+        </div>
+        <h2 class="section-title">Competitions</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="extras-grid">
+        <div class="extra-card">
+          <div class="extra-icon icon-gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div>
+            <div class="extra-label">National Competition</div>
+            <div class="extra-title">GemastikXV</div>
+            <div class="extra-sub">National informatics festival by Kemendikbud</div>
+            <div class="extra-year">2022</div>
+          </div>
+        </div>
+        <div class="extra-card">
+          <div class="extra-icon icon-sage">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div>
+            <div class="extra-label">University Competition</div>
+            <div class="extra-title">Informatics Festival MDP</div>
+            <div class="extra-sub">University-level informatics festival</div>
+            <div class="extra-year">2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICATION -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-rose">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+        </div>
+        <h2 class="section-title">Publication</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="extra-card" style="border-radius:14px;">
+        <div class="extra-icon icon-rose" style="flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" /></svg>
+        </div>
+        <div>
+          <div class="extra-label">Journal Article</div>
+          <div class="extra-title">Jurnal Teknologi Sistem Informasi</div>
+          <div class="extra-sub">Sistem Informasi Pendataan Peserta Pensiun Berbasis Website Pada Ikatan Keluarga
+            Pensiunan Listrik Negara Wilayah Sumatera Selatan Jambi Bengkulu (IKPLN WS2JB)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATION -->
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-icon icon-sage">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" /></svg>
+        </div>
+        <h2 class="section-title">Certification</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="extra-card" style="border-radius:14px;">
+        <div class="extra-icon icon-sage" style="flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6" />
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
+        </div>
+        <div>
+          <div class="extra-label">Professional Certification</div>
+          <div class="extra-title">Junior Web Developer</div>
+          <div class="extra-sub">LSP BPPTIK <br> Professional certification issued by the Ministry of
+            Communication and Information Technology</div>
+          <div class="extra-year">2023</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <h2>Let's <em>connect.</em></h2>
+    <a href="mailto:oktaprimor@gmail.com" class="footer-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+      Say hello
+    </a>
+    <p class="copy">Oktaviani Primordia · Palembang, South Sumatra</p>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {
+      threshold: 0.08
+    });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
